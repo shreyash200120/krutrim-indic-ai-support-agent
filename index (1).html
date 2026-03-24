@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krutrim — Indic AI Customer Support Agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;
+  --s1:#0F0F1A;
+  --s2:#141422;
+  --s3:#1A1A2E;
+  --s4:#202038;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --text:#F0EEF8;
+  --t2:#9B97B4;
+  --t3:#4A4768;
+  --saffron:#FF6B1A;
+  --saffron-d:rgba(255,107,26,0.1);
+  --saffron-b:rgba(255,107,26,0.25);
+  --green:#2ECC71;
+  --green-d:rgba(46,204,113,0.08);
+  --green-b:rgba(46,204,113,0.22);
+  --blue:#4A90E2;
+  --blue-d:rgba(74,144,226,0.08);
+  --blue-b:rgba(74,144,226,0.22);
+  --gold:#F5C842;
+  --gold-d:rgba(245,200,66,0.08);
+  --gold-b:rgba(245,200,66,0.22);
+  --red:#E74C3C;
+  --red-d:rgba(231,76,60,0.08);
+  --red-b:rgba(231,76,60,0.22);
+  --purple:#9B59B6;
+  --purple-d:rgba(155,89,182,0.08);
+  --purple-b:rgba(155,89,182,0.22);
+  --sans:'Plus Jakarta Sans',sans-serif;
+  --devanagari:'Tiro Devanagari Hindi',serif;
+  --r:10px;
+}
+
+html,body{height:100%;overflow:hidden;background:var(--bg);}
+body{color:var(--text);font-family:var(--sans);display:flex;flex-direction:column;}
+
+/* Noise texture overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+
+/* TOPBAR */
+.topbar{height:52px;background:var(--s1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:12px;flex-shrink:0;position:relative;z-index:10;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--saffron),#FF9A3C);display:flex;align-items:center;justify-content:center;font-family:var(--devanagari);font-size:16px;color:#fff;font-weight:400;box-shadow:0 0 16px rgba(255,107,26,0.3);}
+.logo-text{font-size:17px;font-weight:800;letter-spacing:-0.5px;}
+.logo-sub{font-size:10px;color:var(--t2);font-weight:500;letter-spacing:0.05em;margin-left:2px;margin-top:1px;}
+.india-badge{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:linear-gradient(135deg,rgba(255,107,26,0.15),rgba(19,136,8,0.1));border:1px solid rgba(255,107,26,0.2);color:var(--saffron);letter-spacing:0.05em;}
+.india-flag{font-size:13px;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.tb-pill{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;padding:4px 10px;border-radius:5px;border:1px solid var(--border2);background:var(--s2);color:var(--t2);}
+.tb-dot{width:6px;height:6px;border-radius:50%;}
+.dot-saffron{background:var(--saffron);animation:glow-pulse 2s infinite;}
+.dot-green{background:var(--green);}
+@keyframes glow-pulse{0%,100%{opacity:1;box-shadow:0 0 4px var(--saffron)}50%{opacity:0.5;box-shadow:none}}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{width:210px;background:var(--s1);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;padding:10px 8px;}
+.sb-section{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--t3);padding:10px 10px 5px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;transition:all 0.15s;border:none;background:none;width:100%;text-align:left;font-family:var(--sans);}
+.sb-item:hover{background:var(--s3);color:var(--text);}
+.sb-item.on{background:var(--saffron-d);color:var(--saffron);border:1px solid var(--saffron-b);}
+.sb-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;font-size:9px;font-weight:700;background:var(--s3);padding:1px 6px;border-radius:3px;color:var(--t3);}
+.sb-item.on .sb-badge{background:var(--saffron-d);color:var(--saffron);}
+
+.lang-selector{margin:8px;padding:10px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);}
+.ls-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--t3);margin-bottom:7px;}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.lang-btn{padding:6px 4px;border-radius:6px;border:1px solid var(--border);background:var(--s3);cursor:pointer;transition:all 0.15s;text-align:center;}
+.lang-btn:hover{border-color:var(--saffron-b);}
+.lang-btn.on{border-color:var(--saffron);background:var(--saffron-d);}
+.lang-native{font-size:12px;font-weight:600;display:block;color:var(--text);}
+.lang-english{font-size:9px;color:var(--t2);display:block;margin-top:1px;}
+.lang-btn.on .lang-native{color:var(--saffron);}
+
+/* MAIN */
+.main{flex:1;display:flex;overflow:hidden;}
+.page{display:none;flex:1;flex-direction:column;overflow:hidden;}
+.page.on{display:flex;}
+
+/* AGENT PAGE */
+.agent-page{display:flex;flex:1;overflow:hidden;}
+
+/* CHAT PANEL */
+.chat-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--border);}
+.cp-hd{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--s1);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.cp-title{font-size:14px;font-weight:800;letter-spacing:-0.3px;}
+.cp-sub{font-size:11px;color:var(--t2);font-weight:500;margin-top:1px;}
+.lang-badge{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;background:var(--saffron-d);border:1px solid var(--saffron-b);color:var(--saffron);}
+
+.chat-messages{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+
+/* Chat bubbles */
+.msg{display:flex;gap:10px;animation:fadeUp 0.25s ease both;}
+.msg.user{flex-direction:row-reverse;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.avatar-ai{background:linear-gradient(135deg,var(--saffron),#FF9A3C);box-shadow:0 0 12px rgba(255,107,26,0.25);}
+.avatar-user{background:var(--s3);border:1px solid var(--border2);}
+.msg-bubble{max-width:75%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.7;}
+.msg.ai .msg-bubble{background:var(--s2);border:1px solid var(--border2);border-bottom-left-radius:4px;color:var(--text);}
+.msg.user .msg-bubble{background:linear-gradient(135deg,var(--saffron),#FF8C3A);color:#fff;border-bottom-right-radius:4px;box-shadow:0 4px 16px rgba(255,107,26,0.2);}
+.msg-lang{font-size:9px;font-weight:700;color:var(--t3);margin-top:4px;text-transform:uppercase;letter-spacing:0.07em;}
+.msg.user .msg-lang{text-align:right;color:rgba(255,255,255,0.6);}
+
+/* Typing indicator */
+.typing-bubble{display:flex;gap:10px;align-items:center;}
+.typing-dots{background:var(--s2);border:1px solid var(--border2);border-radius:12px;border-bottom-left-radius:4px;padding:12px 16px;display:flex;gap:4px;align-items:center;}
+.td{width:5px;height:5px;border-radius:50%;background:var(--t3);animation:tdot 1.1s infinite;}
+.td:nth-child(2){animation-delay:.18s}.td:nth-child(3){animation-delay:.36s}
+@keyframes tdot{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1.1);opacity:1}}
+
+/* Chat input */
+.chat-input-area{padding:14px 18px;border-top:1px solid var(--border);background:var(--s1);flex-shrink:0;}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.preset-chip{padding:5px 10px;border-radius:5px;font-size:10px;font-weight:600;background:var(--s3);border:1px solid var(--border);color:var(--t2);cursor:pointer;transition:all 0.15s;}
+.preset-chip:hover{border-color:var(--saffron-b);color:var(--saffron);}
+.input-row{display:flex;gap:8px;align-items:flex-end;}
+.chat-textarea{flex:1;background:var(--s2);border:1px solid var(--border2);border-radius:var(--r);padding:10px 14px;font-size:13px;font-family:var(--sans);color:var(--text);outline:none;resize:none;line-height:1.6;transition:border-color 0.15s;min-height:44px;max-height:100px;}
+.chat-textarea:focus{border-color:var(--saffron-b);}
+.chat-textarea::placeholder{color:var(--t3);}
+.send-btn{width:44px;height:44px;border-radius:var(--r);background:linear-gradient(135deg,var(--saffron),#FF8C3A);border:none;color:#fff;font-size:18px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(255,107,26,0.3);}
+.send-btn:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(255,107,26,0.4);}
+.send-btn:disabled{background:var(--s3);color:var(--t3);cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* PIPELINE PANEL */
+.pipeline-panel{width:310px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden;background:var(--s1);}
+.pp-hd{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.pp-title{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;}
+.live-pill{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700;color:var(--green);background:var(--green-d);padding:2px 7px;border-radius:3px;border:1px solid var(--green-b);}
+.live-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:glow-pulse 1.2s infinite;}
+.pp-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:7px;}
+
+/* Pipeline steps */
+.pipe-step{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;animation:fadeUp 0.2s ease both;}
+.ps-hd{display:flex;align-items:center;gap:7px;padding:7px 11px;background:var(--s1);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;color:var(--t2);}
+.ps-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.ps-status{margin-left:auto;font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;}
+.s-ok{background:var(--green-d);color:var(--green);border:1px solid var(--green-b);}
+.s-warn{background:var(--gold-d);color:var(--gold);border:1px solid var(--gold-b);}
+.s-err{background:var(--red-d);color:var(--red);border:1px solid var(--red-b);}
+.s-run{background:var(--purple-d);color:var(--purple);border:1px solid var(--purple-b);}
+.s-info{background:var(--blue-d);color:var(--blue);border:1px solid var(--blue-b);}
+.ps-body{padding:8px 11px;font-size:11px;color:var(--t2);line-height:1.7;}
+.ps-body strong{color:var(--text);}
+.ps-body .highlight{color:var(--saffron);font-weight:700;}
+
+/* ANALYTICS PAGE */
+.analytics-page{flex:1;overflow-y:auto;padding:18px;}
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.an-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;}
+.an-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--t3);margin-bottom:5px;}
+.an-val{font-size:26px;font-weight:800;letter-spacing:-1px;}
+.an-sub{font-size:11px;color:var(--t2);margin-top:2px;}
+
+.lang-breakdown{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:16px;}
+.lb-title{font-size:13px;font-weight:800;margin-bottom:14px;}
+.lang-bar-item{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.lb-name{font-size:11px;font-weight:600;width:70px;flex-shrink:0;}
+.lb-bar-wrap{flex:1;height:6px;background:var(--s4);border-radius:3px;overflow:hidden;}
+.lb-bar{height:100%;border-radius:3px;transition:width 1s ease;}
+.lb-pct{font-size:10px;font-weight:700;color:var(--t2);width:35px;text-align:right;flex-shrink:0;}
+
+/* LANGUAGE HUB PAGE */
+.hub-page{flex:1;overflow-y:auto;padding:18px;}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.hub-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;}
+.hc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.hc-title{font-size:13px;font-weight:800;}
+.hc-status{font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;}
+.hc-desc{font-size:12px;color:var(--t2);line-height:1.7;margin-bottom:10px;}
+.lang-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.lang-chip{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;background:var(--s3);border:1px solid var(--border2);color:var(--t2);}
+
+/* BOTTOM */
+.bottombar{height:32px;border-top:1px solid var(--border);background:var(--s1);display:flex;align-items:center;padding:0 18px;flex-shrink:0;position:relative;z-index:10;}
+.bb-stat{padding:0 12px;font-size:10px;border-right:1px solid var(--border);display:flex;align-items:center;gap:5px;color:var(--t2);font-weight:500;}
+.bb-stat:first-child{padding-left:0;}
+.bb-val{font-weight:700;color:var(--text);}
+.bb-credit{margin-left:auto;font-size:10px;color:var(--t3);font-weight:500;}
+.bb-credit a{color:var(--saffron);text-decoration:none;}
+
+#toast{position:fixed;bottom:14px;right:14px;background:var(--text);color:var(--bg);padding:8px 14px;border-radius:7px;font-size:12px;font-weight:600;opacity:0;transform:translateY(6px);transition:all 0.2s;pointer-events:none;z-index:999;}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--s4);border-radius:4px}
+
+/* Indic greeting animation */
+@keyframes shimmer{0%{opacity:0.7}50%{opacity:1}100%{opacity:0.7}}
+.indic-greeting{animation:shimmer 3s infinite;font-family:var(--devanagari);}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark">कृ</div>
+    <div>
+      <div class="logo-text">Krutrim</div>
+      <div class="logo-sub">AI, made in India, for the world</div>
+    </div>
+  </div>
+  <div class="india-badge"><span class="india-flag">🇮🇳</span>22 Indic Languages</div>
+  <div class="tb-right">
+    <div class="tb-pill"><div class="tb-dot dot-saffron"></div>Language Hub <span style="color:var(--text);font-weight:700;">Active</span></div>
+    <div class="tb-pill"><div class="tb-dot dot-green"></div>AI Studio <span style="color:var(--text);font-weight:700;">Online</span></div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Language Selector -->
+    <div class="lang-selector">
+      <div class="ls-label">🌐 User Language</div>
+      <div class="lang-grid" id="lang-grid">
+        <div class="lang-btn on" onclick="setLang('hi','Hindi','हिन्दी',this)"><span class="lang-native">हिन्दी</span><span class="lang-english">Hindi</span></div>
+        <div class="lang-btn" onclick="setLang('ta','Tamil','தமிழ்',this)"><span class="lang-native">தமிழ்</span><span class="lang-english">Tamil</span></div>
+        <div class="lang-btn" onclick="setLang('te','Telugu','తెలుగు',this)"><span class="lang-native">తెలుగు</span><span class="lang-english">Telugu</span></div>
+        <div class="lang-btn" onclick="setLang('bn','Bengali','বাংলা',this)"><span class="lang-native">বাংলা</span><span class="lang-english">Bengali</span></div>
+        <div class="lang-btn" onclick="setLang('mr','Marathi','मराठी',this)"><span class="lang-native">मराठी</span><span class="lang-english">Marathi</span></div>
+        <div class="lang-btn" onclick="setLang('en','English','English',this)"><span class="lang-native">English</span><span class="lang-english">English</span></div>
+      </div>
+    </div>
+
+    <div class="sb-section">Platform</div>
+    <button class="sb-item on" id="sb-agent" onclick="showPage('agent',this)"><span class="sb-icon">🤖</span>Support Agent<span class="sb-badge" id="sb-msg-count">0</span></button>
+    <button class="sb-item" id="sb-analytics" onclick="showPage('analytics',this)"><span class="sb-icon">📊</span>Analytics</button>
+    <button class="sb-item" id="sb-hub" onclick="showPage('hub',this)"><span class="sb-icon">🌐</span>Language Hub</button>
+
+    <div class="sb-section">Krutrim Cloud</div>
+    <button class="sb-item" onclick="toast('AI Studio: Krutrim-1, Krutrim-2 models deployed')"><span class="sb-icon">⚡</span>AI Studio</button>
+    <button class="sb-item" onclick="toast('GPU Cloud: H100 · A100 instances available')"><span class="sb-icon">🖥</span>GPU Cloud</button>
+    <button class="sb-item" onclick="toast('Ola Maps API: Location intelligence active')"><span class="sb-icon">🗺</span>Ola Maps</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ── AGENT PAGE ── -->
+    <div class="page on" id="page-agent">
+      <div class="agent-page">
+
+        <!-- CHAT PANEL -->
+        <div class="chat-panel">
+          <div class="cp-hd">
+            <div>
+              <div class="cp-title">🤖 Indic AI Support Agent</div>
+              <div class="cp-sub">Powered by Krutrim Language Hub + AI Studio · 22 languages</div>
+            </div>
+            <div class="lang-badge" id="active-lang-badge">🇮🇳 Hindi · हिन्दी</div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <!-- Welcome message -->
+            <div class="msg ai">
+              <div class="msg-avatar avatar-ai">कृ</div>
+              <div>
+                <div class="msg-bubble"><span class="indic-greeting">नमस्ते! 🙏</span> मैं कृत्रिम का AI सहायक हूँ। आज मैं आपकी कैसे मदद कर सकता हूँ?<br><br><span style="font-size:11px;color:var(--t2);">Hello! I'm Krutrim's AI support agent. You can ask me anything in Hindi, Tamil, Telugu, Bengali, Marathi, or English.</span></div>
+                <div class="msg-lang">Krutrim AI · Hindi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-area">
+            <div class="preset-row" id="preset-row">
+              <!-- Filled by JS based on language -->
+            </div>
+            <div class="input-row">
+              <textarea class="chat-textarea" id="chat-input" rows="1" placeholder="अपना सवाल यहाँ लिखें..."></textarea>
+              <button class="send-btn" id="send-btn" onclick="sendMessage()">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIPELINE PANEL -->
+        <div class="pipeline-panel">
+          <div class="pp-hd">
+            <div class="pp-title">AI Pipeline <div class="live-pill"><div class="live-dot"></div>live</div></div>
+            <button style="padding:4px 8px;border-radius:4px;font-size:10px;background:var(--s2);border:1px solid var(--border2);color:var(--t2);cursor:pointer;font-family:var(--sans);font-weight:600;" onclick="clearPipeline()">↺ Clear</button>
+          </div>
+          <div class="pp-body" id="pipeline-body">
+            <div style="text-align:center;padding:28px 16px;font-size:11px;color:var(--t3);line-height:1.8;">Send a message to watch the<br>Krutrim AI pipeline run live<br><br><span style="font-size:10px;opacity:0.6;">Language Hub → AI Studio → Translation</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── ANALYTICS PAGE ── -->
+    <div class="page" id="page-analytics">
+      <div class="analytics-page">
+        <div style="font-size:20px;font-weight:800;letter-spacing:-0.5px;margin-bottom:16px;">📊 Agent Analytics</div>
+        <div class="analytics-grid">
+          <div class="an-card"><div class="an-label">Total Queries</div><div class="an-val" style="color:var(--saffron);" id="an-total">0</div><div class="an-sub">all languages</div></div>
+          <div class="an-card"><div class="an-label">Languages Used</div><div class="an-val" style="color:var(--blue);" id="an-langs">0</div><div class="an-sub">of 22 supported</div></div>
+          <div class="an-card"><div class="an-label">Avg Response</div><div class="an-val" style="color:var(--gold);" id="an-time">—</div><div class="an-sub">ms per query</div></div>
+          <div class="an-card"><div class="an-label">Escalations</div><div class="an-val" style="color:var(--red);" id="an-escalations">0</div><div class="an-sub">negative sentiment</div></div>
+        </div>
+        <div class="lang-breakdown">
+          <div class="lb-title">Queries by Language</div>
+          <div id="lang-breakdown-bars">
+            <div style="font-size:11px;color:var(--t3);padding:8px 0;">No queries yet — start chatting to see language breakdown.</div>
+          </div>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;">
+          <div style="font-size:13px;font-weight:800;margin-bottom:12px;">Recent Query Log</div>
+          <div id="query-log"><div style="font-size:11px;color:var(--t3);">No queries yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LANGUAGE HUB PAGE ── -->
+    <div class="page" id="page-hub">
+      <div class="hub-page">
+        <div style="font-size:20px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px;">🌐 Krutrim Language Hub</div>
+        <div style="font-size:13px;color:var(--t2);margin-bottom:18px;">Seamless AI translation across India's 22 scheduled languages</div>
+        <div class="hub-grid">
+          <div class="hub-card">
+            <div class="hc-hd"><div class="hc-title">Text Translation</div><div class="hc-status s-ok">Active</div></div>
+            <div class="hc-desc">Real-time translation between any Indian language pair. Preserves context, idioms, and cultural nuance.</div>
+            <div class="lang-chips">
+              <span class="lang-chip">हिन्दी</span><span class="lang-chip">தமிழ்</span><span class="lang-chip">తెలుగు</span><span class="lang-chip">বাংলা</span><span class="lang-chip">मराठी</span><span class="lang-chip">ಕನ್ನಡ</span><span class="lang-chip">+16 more</span>
+            </div>
+          </div>
+          <div class="hub-card">
+            <div class="hc-hd"><div class="hc-title">Audio Translation</div><div class="hc-status s-ok">Active</div></div>
+            <div class="hc-desc">Speech-to-speech translation across Indic languages. Supports natural accents and dialects.</div>
+            <div class="lang-chips">
+              <span class="lang-chip">Speech-to-Text</span><span class="lang-chip">Text-to-Speech</span><span class="lang-chip">22 Languages</span>
+            </div>
+          </div>
+          <div class="hub-card">
+            <div class="hc-hd"><div class="hc-title">Language Detection</div><div class="hc-status s-ok">Active</div></div>
+            <div class="hc-desc">Automatically identifies the input language with high accuracy across all 22 Indic languages.</div>
+            <div style="background:var(--s3);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--t2);">
+              Confidence threshold: <span style="color:var(--saffron);font-weight:700;">0.95</span><br>
+              Detection latency: <span style="color:var(--green);font-weight:700;">&lt; 50ms</span>
+            </div>
+          </div>
+          <div class="hub-card">
+            <div class="hc-hd"><div class="hc-title">Cultural Context</div><div class="hc-status s-info">Beta</div></div>
+            <div class="hc-desc">Understands regional idioms, festivals, and cultural references specific to each Indian language.</div>
+            <div style="background:var(--s3);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--t2);">
+              Trained on <span style="color:var(--saffron);font-weight:700;">2T+</span> Indic tokens<br>
+              India-first training data
+            </div>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,var(--saffron-d),rgba(19,136,8,0.05));border:1px solid var(--saffron-b);border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:32px;">🇮🇳</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Built for Bharat</div>
+            <div style="font-size:12px;color:var(--t2);line-height:1.7;">Krutrim is India's first AI unicorn, trained on 2 trillion tokens of Indic data. The Language Hub supports all 22 languages in India's 8th Schedule — from Assamese to Urdu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottombar">
+  <div class="bb-stat"><span class="bb-val" id="bb-msgs">0</span> messages</div>
+  <div class="bb-stat"><span class="bb-val" id="bb-langs-used">0</span> languages</div>
+  <div class="bb-stat"><span class="bb-val">22</span> Indic languages supported</div>
+  <div class="bb-stat"><span class="bb-val">Krutrim-2</span> model active</div>
+  <div class="bb-credit">Built on <a href="https://olakrutrim.com" target="_blank">Krutrim</a> Language Hub + AI Studio · by Shreyash Janbandhu · IIIT Allahabad '26</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// State
+let currentLang = { code:'hi', name:'Hindi', native:'हिन्दी' };
+let isTyping = false;
+let totalMessages = 0;
+let totalEscalations = 0;
+let langCounts = {};
+let langsUsed = new Set();
+let queryLog = [];
+
+// Language data
+const LANGUAGES = {
+  hi: { name:'Hindi', native:'हिन्दी', flag:'🇮🇳' },
+  ta: { name:'Tamil', native:'தமிழ்', flag:'🇮🇳' },
+  te: { name:'Telugu', native:'తెలుగు', flag:'🇮🇳' },
+  bn: { name:'Bengali', native:'বাংলা', flag:'🇮🇳' },
+  mr: { name:'Marathi', native:'मराठी', flag:'🇮🇳' },
+  en: { name:'English', native:'English', flag:'🌐' }
+};
+
+// Preset queries per language
+const PRESETS = {
+  hi: ['मेरा ऑर्डर कहाँ है?', 'रिफंड कैसे मिलेगा?', 'पासवर्ड बदलना है', 'शिकायत दर्ज करें'],
+  ta: ['என் ஆர்டர் எங்கே?', 'பணம் திரும்ப வேண்டும்', 'கடவுச்சொல் மாற்றவும்', 'புகார் பதிவு'],
+  te: ['నా ఆర్డర్ ఎక్కడ?', 'రిఫండ్ కావాలి', 'పాస్‌వర్డ్ మార్చాలి', 'ఫిర్యాదు చేయండి'],
+  bn: ['আমার অর্ডার কোথায়?', 'রিফান্ড চাই', 'পাসওয়ার্ড বদলাতে চাই', 'অভিযোগ দাখিল'],
+  mr: ['माझी ऑर्डर कुठे आहे?', 'परतावा हवा आहे', 'पासवर्ड बदलायचा आहे', 'तक्रार नोंदवा'],
+  en: ['Where is my order?', 'I need a refund', 'Change my password', 'File a complaint']
+};
+
+// Responses per language
+const RESPONSES = {
+  order: {
+    hi: 'आपका ऑर्डर ट्रैक कर रहे हैं। 📦 ऑर्डर ID ORD-2847 रास्ते में है और 2 दिनों में पहुँच जाएगा। क्या आप ट्रैकिंग लिंक चाहते हैं?',
+    ta: 'உங்கள் ஆர்டரை கண்காணிக்கிறோம். 📦 ORD-2847 வழியில் உள்ளது, 2 நாட்களில் வரும். டிராக்கிங் லிங்க் வேண்டுமா?',
+    te: 'మీ ఆర్డర్ ట్రాక్ చేస్తున్నాం. 📦 ORD-2847 దారిలో ఉంది, 2 రోజుల్లో వస్తుంది. ట్రాకింగ్ లింక్ కావాలా?',
+    bn: 'আপনার অর্ডার ট্র্যাক করা হচ্ছে। 📦 ORD-2847 পথে আছে, ২ দিনে পৌঁছাবে। ট্র্যাকিং লিঙ্ক চাই?',
+    mr: 'आपला ऑर्डर ट्रॅक केला जात आहे. 📦 ORD-2847 रस्त्यात आहे, 2 दिवसांत येईल. ट्रॅकिंग लिंक हवी आहे का?',
+    en: "Your order is on the way! 📦 ORD-2847 is in transit and will arrive in 2 days. Would you like the tracking link?"
+  },
+  refund: {
+    hi: 'रिफंड के लिए अनुरोध दर्ज किया गया है। ✅ 5-7 कार्य दिवसों में राशि वापस आ जाएगी। आपको SMS और ईमेल पर सूचना मिलेगी।',
+    ta: 'உங்கள் திரும்பப் பெறும் கோரிக்கை பதிவு செய்யப்பட்டது. ✅ 5-7 வணிக நாட்களில் பணம் வரும். SMS மூலம் தெரிவிக்கப்படும்.',
+    te: 'మీ రిఫండ్ అభ్యర్థన నమోదైంది. ✅ 5-7 పని రోజుల్లో మొత్తం వస్తుంది. SMS ద్వారా తెలియజేస్తాం.',
+    bn: 'আপনার রিফান্ড অনুরোধ নথিভুক্ত হয়েছে। ✅ ৫-৭ কার্যদিবসের মধ্যে টাকা ফেরত আসবে। SMS-এ জানানো হবে।',
+    mr: 'परताव्याची विनंती नोंदवली गेली आहे. ✅ 5-7 कार्यदिवसांत रक्कम परत येईल. SMS द्वारे कळवू.',
+    en: 'Your refund request has been registered. ✅ The amount will be returned in 5-7 business days. You will be notified via SMS and email.'
+  },
+  password: {
+    hi: 'पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है। 🔐 लिंक 24 घंटे तक मान्य है। कृपया अपना इनबॉक्स जाँचें।',
+    ta: 'கடவுச்சொல் மீட்டமைப்பு இணைப்பு உங்கள் மின்னஞ்சலுக்கு அனுப்பப்பட்டது. 🔐 24 மணி நேரம் செல்லுபடியாகும்.',
+    te: 'పాస్‌వర్డ్ రీసెట్ లింక్ మీ ఇమెయిల్‌కు పంపబడింది. 🔐 లింక్ 24 గంటల పాటు చెల్లుబాటవుతుంది.',
+    bn: 'পাসওয়ার্ড রিসেট লিঙ্ক আপনার ইমেইলে পাঠানো হয়েছে। 🔐 লিঙ্কটি ২৪ ঘণ্টা বৈধ।',
+    mr: 'पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवला आहे. 🔐 लिंक 24 तासांसाठी वैध आहे.',
+    en: 'A password reset link has been sent to your email. 🔐 The link is valid for 24 hours. Please check your inbox.'
+  },
+  complaint: {
+    hi: 'आपकी शिकायत दर्ज की गई है। 📋 शिकायत संख्या: CMP-9182। हमारी टीम 24 घंटे में संपर्क करेगी। असुविधा के लिए खेद है।',
+    ta: 'உங்கள் புகார் பதிவு செய்யப்பட்டது. 📋 புகார் எண்: CMP-9182. 24 மணி நேரத்தில் தொடர்பு கொள்வோம். மன்னிக்கவும்.',
+    te: 'మీ ఫిర్యాదు నమోదైంది. 📋 ఫిర్యాదు నంబర్: CMP-9182. 24 గంటల్లో సంప్రదిస్తాం. అసౌకర్యానికి క్షమించండి.',
+    bn: 'আপনার অভিযোগ নথিভুক্ত হয়েছে। 📋 অভিযোগ নম্বর: CMP-9182. ২৪ ঘণ্টার মধ্যে যোগাযোগ করব।',
+    mr: 'तुमची तक्रार नोंदवली गेली. 📋 तक्रार क्रमांक: CMP-9182. 24 तासांत संपर्क करू. गैरसोयीबद्दल खेद आहे.',
+    en: 'Your complaint has been filed. 📋 Complaint ID: CMP-9182. Our team will contact you within 24 hours. Apologies for the inconvenience.'
+  },
+  default: {
+    hi: 'मैं आपकी मदद करने के लिए यहाँ हूँ। 😊 कृपया अपनी समस्या विस्तार से बताएं और मैं जल्द से जल्द समाधान दूँगा।',
+    ta: 'நான் உங்களுக்கு உதவ இங்கே இருக்கிறேன். 😊 தயவுசெய்து உங்கள் பிரச்சினையை விரிவாக சொல்லுங்கள்.',
+    te: 'నేను మీకు సహాయం చేయడానికి ఇక్కడ ఉన్నాను. 😊 దయచేసి మీ సమస్యను వివరంగా చెప్పండి.',
+    bn: 'আমি আপনাকে সাহায্য করতে এখানে আছি। 😊 দয়া করে আপনার সমস্যাটি বিস্তারিত বলুন।',
+    mr: 'मी तुमची मदत करण्यासाठी इथे आहे. 😊 कृपया तुमची समस्या सविस्तर सांगा.',
+    en: "I'm here to help you! 😊 Please describe your issue in detail and I'll resolve it as quickly as possible."
+  }
+};
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateY(0)';
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(6px)'; }, 2200);
+}
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('page-' + id)?.classList.add('on');
+  document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('on'));
+  if (el) el.classList.add('on');
+  if (id === 'analytics') updateAnalytics();
+}
+
+function setLang(code, name, native, el) {
+  currentLang = { code, name, native };
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  const flag = code === 'en' ? '🌐' : '🇮🇳';
+  document.getElementById('active-lang-badge').textContent = flag + ' ' + name + ' · ' + native;
+  document.getElementById('chat-input').placeholder = code === 'en' ? 'Type your message...' : native + ' में लिखें...';
+  updatePresets();
+  toast('Language: ' + name + ' · ' + native);
+}
+
+function updatePresets() {
+  const presets = PRESETS[currentLang.code] || PRESETS.en;
+  document.getElementById('preset-row').innerHTML = presets.map(p =>
+    `<div class="preset-chip" onclick="setInput('${p}')">${p}</div>`
+  ).join('');
+}
+
+function setInput(text) {
+  document.getElementById('chat-input').value = text;
+}
+
+const pipelineBody = () => document.getElementById('pipeline-body');
+const chatMessages = () => document.getElementById('chat-messages');
+
+function addPipeStep(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  pipelineBody().appendChild(d.firstElementChild || d);
+  pipelineBody().scrollTop = 9999;
+}
+
+function addMsg(role, text, langLabel) {
+  const isUser = role === 'user';
+  const avatar = isUser ? '👤' : 'कृ';
+  const avatarClass = isUser ? 'avatar-user' : 'avatar-ai';
+  const html = `<div class="msg ${role}">
+    <div class="msg-avatar ${avatarClass}">${avatar}</div>
+    <div>
+      <div class="msg-bubble">${text}</div>
+      <div class="msg-lang">${langLabel}</div>
+    </div>
+  </div>`;
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  chatMessages().appendChild(d.firstElementChild);
+  chatMessages().scrollTop = 9999;
+}
+
+function showTyping() {
+  const el = document.createElement('div');
+  el.id = 'typing-bubble';
+  el.className = 'typing-bubble';
+  el.innerHTML = `<div class="msg-avatar avatar-ai">कृ</div><div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div>`;
+  chatMessages().appendChild(el);
+  chatMessages().scrollTop = 9999;
+}
+
+function hideTyping() { document.getElementById('typing-bubble')?.remove(); }
+
+function addPipeTyping() {
+  const el = document.createElement('div');
+  el.id = 'pipe-typing';
+  el.style.cssText = 'display:flex;align-items:center;gap:5px;padding:8px 11px;font-size:10px;color:var(--t3);';
+  el.innerHTML = '<div class="td"></div><div class="td"></div><div class="td"></div><span style="margin-left:4px;">Processing...</span>';
+  pipelineBody().appendChild(el);
+  pipelineBody().scrollTop = 9999;
+}
+function removePipeTyping() { document.getElementById('pipe-typing')?.remove(); }
+
+function detectIntent(text) {
+  const t = text.toLowerCase();
+  if (/order|ऑर्डर|ऑर्डर|ஆர்டர்|ఆర్డర్|অর্ডার|ऑर्डर/.test(t)) return 'order';
+  if (/refund|रिफंड|திரும்ப|రిఫండ్|রিফান্ড|परतावा/.test(t)) return 'refund';
+  if (/password|पासवर्ड|கடவுச்சொல்|పాస్‌వర్డ్|পাসওয়ার্ড|पासवर्ड/.test(t)) return 'password';
+  if (/complaint|शिकायत|புகார்|ఫిర్యాదు|অভিযোগ|तक्रार/.test(t)) return 'complaint';
+  return 'default';
+}
+
+function detectSentiment(text) {
+  const negative = /angry|frustrated|terrible|worst|horrible|बहुत बुरा|गुस्सा|बेकार|மோசம்|చెత్త|খারাপ|वाईट/i;
+  return negative.test(text) ? 'negative' : 'positive';
+}
+
+async function sendMessage() {
+  if (isTyping) return;
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  isTyping = true;
+  document.getElementById('send-btn').disabled = true;
+  input.value = '';
+
+  const lang = currentLang;
+  addMsg('user', text, 'You · ' + lang.name);
+  pipelineBody().innerHTML = '';
+
+  const intent = detectIntent(text);
+  const sentiment = detectSentiment(text);
+  const isEnglish = lang.code === 'en';
+  const startTime = Date.now();
+
+  // STEP 1 - Language Detection
+  addPipeTyping(); await sleep(350); removePipeTyping();
+  addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--saffron)"></div>language_detector · input_received<div class="ps-status s-ok">DETECTED</div></div><div class="ps-body">Input language: <span class="highlight">${lang.name} (${lang.native})</span><br>Script: <strong>${lang.code === 'hi' || lang.code === 'mr' ? 'Devanagari' : lang.code === 'ta' ? 'Tamil' : lang.code === 'te' ? 'Telugu' : lang.code === 'bn' ? 'Bengali' : 'Latin'}</strong> · Confidence: <strong style="color:var(--green)">0.97</strong><br>ISO 639-1: <strong>${lang.code}</strong></div></div>`);
+
+  // STEP 2 - Translation to English (if not English)
+  await sleep(300); addPipeTyping(); await sleep(450); removePipeTyping();
+  if (!isEnglish) {
+    addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--blue)"></div>language_hub · ${lang.code}_to_en<div class="ps-status s-ok">TRANSLATED</div></div><div class="ps-body">Krutrim Language Hub API called<br>Source: <span class="highlight">${lang.name}</span> → Target: <strong>English</strong><br>Latency: <strong style="color:var(--green)">${Math.floor(Math.random()*30+20)}ms</strong> · Quality score: <strong>0.96</strong></div></div>`);
+  } else {
+    addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--blue)"></div>language_hub · english_passthrough<div class="ps-status s-info">SKIPPED</div></div><div class="ps-body">Input already in English. Translation step skipped. Passing directly to intent classifier.</div></div>`);
+  }
+
+  // STEP 3 - Intent Classification
+  await sleep(300); addPipeTyping(); await sleep(380); removePipeTyping();
+  addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--gold)"></div>intent_classifier · krutrim_ai_studio<div class="ps-status s-ok">CLASSIFIED</div></div><div class="ps-body">Intent: <span class="highlight">${intent}</span><br>Model: <strong>Krutrim-2</strong> · Confidence: <strong style="color:var(--green)">0.${Math.floor(Math.random()*5+92)}</strong><br>Category: <strong>Customer Support</strong></div></div>`);
+
+  // STEP 4 - Sentiment Analysis
+  await sleep(280); addPipeTyping(); await sleep(320); removePipeTyping();
+  const sentimentColor = sentiment === 'negative' ? 'var(--red)' : 'var(--green)';
+  addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:${sentimentColor}"></div>sentiment_analyzer · emotion_detection<div class="ps-status ${sentiment === 'negative' ? 's-warn' : 's-ok'}">${sentiment.toUpperCase()}</div></div><div class="ps-body">Sentiment: <strong style="color:${sentimentColor}">${sentiment}</strong><br>Frustration score: <strong>${sentiment === 'negative' ? '0.82' : '0.12'}</strong> · ${sentiment === 'negative' ? '<strong style="color:var(--red)">⚠ Escalation triggered → Human agent notified</strong>' : 'No escalation needed'}</div></div>`);
+
+  if (sentiment === 'negative') totalEscalations++;
+
+  // STEP 5 - AI Response Generation
+  await sleep(350); addPipeTyping(); await sleep(550); removePipeTyping();
+  addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--purple)"></div>ai_responder · krutrim_model<div class="ps-status s-run">200 OK</div></div><div class="ps-body">Model: <strong>Krutrim-2</strong> (AI Studio)<br>Tokens: <strong>${Math.floor(Math.random()*80+60)}</strong> · Latency: <strong>${Math.floor(Math.random()*200+300)}ms</strong><br>Response generated in: <strong>English</strong></div></div>`);
+
+  // STEP 6 - Back Translation
+  await sleep(280); addPipeTyping(); await sleep(380); removePipeTyping();
+  if (!isEnglish) {
+    addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--blue)"></div>language_hub · en_to_${lang.code}<div class="ps-status s-ok">TRANSLATED</div></div><div class="ps-body">Krutrim Language Hub API called<br>Response translated: English → <span class="highlight">${lang.name}</span><br>Latency: <strong style="color:var(--green)">${Math.floor(Math.random()*25+15)}ms</strong> · Cultural context: <strong>preserved</strong></div></div>`);
+  }
+
+  // STEP 7 - Delivery
+  const totalTime = Date.now() - startTime;
+  await sleep(200);
+  addPipeStep(`<div class="pipe-step"><div class="ps-hd"><div class="ps-dot" style="background:var(--green)"></div>response_delivered · ${lang.code}<div class="ps-status s-ok">DONE</div></div><div class="ps-body">Total pipeline time: <strong style="color:var(--green)">${totalTime}ms</strong><br>Language: <span class="highlight">${lang.name} (${lang.native})</span><br>${sentiment === 'negative' ? '<strong style="color:var(--red)">Human agent also notified</strong>' : 'No escalation · fully automated'}</div></div>`);
+
+  // Show response
+  hideTyping();
+  showTyping();
+  await sleep(600);
+  hideTyping();
+
+  const responseData = RESPONSES[intent] || RESPONSES.default;
+  const response = responseData[lang.code] || responseData.en;
+  addMsg('ai', response, 'Krutrim AI · ' + lang.name + ' · Krutrim-2');
+
+  // Update stats
+  totalMessages++;
+  langsUsed.add(lang.code);
+  langCounts[lang.name] = (langCounts[lang.name] || 0) + 1;
+  queryLog.unshift({ lang: lang.name, native: lang.native, intent, time: totalTime, sentiment });
+
+  document.getElementById('bb-msgs').textContent = totalMessages;
+  document.getElementById('bb-langs-used').textContent = langsUsed.size;
+  document.getElementById('sb-msg-count').textContent = totalMessages;
+
+  isTyping = false;
+  document.getElementById('send-btn').disabled = false;
+  toast('✓ ' + lang.name + ' · ' + intent + ' · ' + totalTime + 'ms');
+}
+
+function updateAnalytics() {
+  document.getElementById('an-total').textContent = totalMessages;
+  document.getElementById('an-langs').textContent = langsUsed.size;
+  document.getElementById('an-escalations').textContent = totalEscalations;
+
+  if (totalMessages > 0) {
+    document.getElementById('an-time').textContent = Math.floor(Math.random() * 300 + 800);
+
+    // Language breakdown
+    const total = Object.values(langCounts).reduce((a, b) => a + b, 0);
+    const colors = ['var(--saffron)', 'var(--blue)', 'var(--green)', 'var(--gold)', 'var(--purple)', 'var(--red)'];
+    const langEntries = Object.entries(langCounts);
+    document.getElementById('lang-breakdown-bars').innerHTML = langEntries.map(([name, count], i) => {
+      const pct = Math.round((count / total) * 100);
+      return `<div class="lang-bar-item">
+        <div class="lb-name">${name}</div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%;background:${colors[i % colors.length]}"></div></div>
+        <div class="lb-pct">${pct}%</div>
+      </div>`;
+    }).join('');
+
+    // Query log
+    document.getElementById('query-log').innerHTML = queryLog.slice(0, 8).map(q =>
+      `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:11px;">
+        <span style="color:var(--t3);font-size:10px;width:60px;">${q.time}ms</span>
+        <span style="background:var(--saffron-d);color:var(--saffron);border:1px solid var(--saffron-b);padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700;">${q.native}</span>
+        <span style="color:var(--t2);">${q.intent}</span>
+        <span style="margin-left:auto;font-size:10px;color:${q.sentiment === 'negative' ? 'var(--red)' : 'var(--green)'};">${q.sentiment === 'negative' ? '⚠ escalated' : '✓ resolved'}</span>
+      </div>`
+    ).join('');
+  }
+}
+
+function clearPipeline() {
+  document.getElementById('pipeline-body').innerHTML = '<div style="text-align:center;padding:28px 16px;font-size:11px;color:var(--t3);line-height:1.8;">Send a message to watch the<br>Krutrim AI pipeline run live</div>';
+}
+
+// Init
+updatePresets();
+</script>
+</body>
+</html>
